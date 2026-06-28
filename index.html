@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Faith Forward — Scripture for everyday life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#today" aria-label="Faith Forward home">
+        <span class="brand-mark"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3v22M7 10h14"/><path d="M5 22c3.1-1.5 6.1-1.5 9 0 2.9-1.5 5.9-1.5 9 0V7c-3.1-1.5-6.1-1.5-9 0-2.9-1.5-5.9-1.5-9 0v15Z"/></svg></span>
+        <span>Faith Forward</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#today" data-route="today"><span class="icon">⌂</span> Today</a>
+        <a class="nav-item" href="#bible" data-route="bible"><span class="icon">◇</span> Bible</a>
+        <a class="nav-item" href="#study" data-route="study"><span class="icon">✎</span> Study</a>
+        <a class="nav-item" href="#pray" data-route="pray"><span class="icon">♡</span> Pray</a>
+        <a class="nav-item" href="#devotionals" data-route="devotionals"><span class="icon">☼</span> Devotionals</a>
+        <a class="nav-item" href="#calendar" data-route="calendar"><span class="icon">▣</span> Calendar</a>
+      </nav>
+
+      <div class="sidebar-library">
+        <p class="eyebrow">My library</p>
+        <button class="library-link" data-open-saved><span>Saved verses</span><b id="saved-count">0</b></button>
+      </div>
+
+      <p class="translation-note"><span id="sidebar-translation">King James Version</span><br><span id="sidebar-availability">Public domain · Offline</span></p>
+    </aside>
+
+    <main class="main-content">
+      <header class="mobile-header">
+        <button id="menu-button" class="icon-button" aria-label="Open menu">☰</button>
+        <span class="mobile-brand">Faith Forward</span>
+        <button class="avatar">Sign in</button>
+      </header>
+
+      <section class="view active" id="view-today" data-view="today">
+        <div class="page-wrap dashboard-wrap">
+          <header class="welcome-row">
+            <div><p class="eyebrow" id="today-date">Wednesday, June 24</p><h1>Make room for what matters.</h1><p class="lede">A quiet place to read, reflect, and carry the Word into your day.</p></div>
+            <div class="home-top-actions">
+              <button class="button ghost desktop-calendar-button" data-route-button="calendar">Calendar <span>→</span></button>
+              <button class="avatar desktop-avatar" id="account-button" aria-label="Sign in or sign up">Sign in</button>
+            </div>
+          </header>
+
+          <article class="hero-card">
+            <div class="hero-copy">
+              <span class="pill light">Verse of the day</span>
+              <blockquote>“Be still, and know that I am God.”</blockquote>
+              <p>Psalm 46:10 <span>·</span> KJV</p>
+              <div class="hero-actions"><button class="button cream" data-read="Psalms" data-chapter="46">Read the chapter <span>→</span></button><button class="circle-button" id="save-daily" aria-label="Save verse">♡</button></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div><div class="path"></div>
+            </div>
+          </article>
+
+          <div class="section-heading"><div><p class="eyebrow">Your rhythm</p><h2>Continue your journey</h2></div><button class="text-button" data-route-button="bible">Open Bible →</button></div>
+          <div class="journey-grid">
+            <article class="journey-card sage-card"><span class="mini-icon">◇</span><p>Continue reading</p><h3 id="continue-title">John 1</h3><div class="progress"><i id="reading-progress" style="width:18%"></i></div><small id="continue-subtitle">5 of 21 chapters</small><button data-continue>Continue <span>→</span></button></article>
+            <article class="journey-card clay-card"><span class="mini-icon">♡</span><p>Guided prayer</p><h3>Release &amp; Rest</h3><small>4 minutes · Evening</small><button data-route-button="pray">Begin prayer <span>→</span></button></article>
+            <article class="journey-card paper-card"><span class="mini-icon">✎</span><p>Daily reflection</p><h3>What are you<br>carrying today?</h3><small>Your private journal</small><button data-route-button="study">Write a reflection <span>→</span></button></article>
+          </div>
+
+          <div class="section-heading"><div><p class="eyebrow">A little deeper</p><h2>Devotional for today</h2></div><span class="time-chip">6 min read</span></div>
+          <article class="devotional-feature">
+            <div class="devotional-image"><span>DAY 01</span><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div></div>
+            <div class="devotional-copy"><p class="eyebrow">Finding peace · 5 day series</p><h2>The sacred work of slowing down</h2><p>Stillness is not an escape from the world. It is how we learn to see the world—and God’s presence within it—more clearly.</p><button class="button dark" data-open-devotional="0">Read today’s devotional <span>→</span></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-bible" data-view="bible">
+        <div class="reader-layout">
+          <aside class="book-panel" id="book-panel">
+            <div class="book-panel-head"><div><p class="eyebrow">The Holy Bible</p><h2>66 books</h2></div><button id="close-books" class="icon-button" aria-label="Close books">×</button></div>
+            <label class="search-box"><span>⌕</span><input id="book-search" type="search" placeholder="Find a book"></label>
+            <div class="testament-tabs"><button class="active" data-testament="all">All</button><button data-testament="OT">Old</button><button data-testament="NT">New</button></div>
+            <div class="book-list" id="book-list"></div>
+          </aside>
+          <div class="reader-main">
+            <header class="reader-toolbar">
+              <div class="chapter-picker"><select id="book-select" aria-label="Book of the Bible"></select><select id="chapter-select" aria-label="Chapter"></select><select id="verse-select" aria-label="Verse number"></select></div>
+              <div class="reader-controls"><button id="open-notes" class="notes-button" aria-label="Open notes">Notes</button><button id="decrease-font" aria-label="Decrease type size">A−</button><button id="increase-font" aria-label="Increase type size">A+</button></div>
+            </header>
+            <div class="reader-content">
+              <div class="chapter-kicker"><span id="book-testament">New Testament</span><span>·</span><span id="translation-label">KJV</span></div>
+              <h1 id="chapter-title">John 1</h1>
+              <p class="chapter-summary" id="chapter-summary">The Word becomes flesh and dwells among us.</p>
+              <div class="loading-state" id="bible-loading"><span></span><p>Opening the Scriptures…</p></div>
+              <div class="verses" id="verses" aria-live="polite"></div>
+              <nav class="chapter-nav"><button id="prev-chapter">← Previous</button><button id="next-chapter">Next chapter →</button></nav>
+            </div>
+          </div>
+          <aside class="notes-drawer" id="notes-drawer">
+            <button id="close-notes" class="icon-button" aria-label="Close notes">×</button>
+            <p class="eyebrow">Verse workspace</p>
+            <h3 id="note-reference">Select a verse</h3>
+            <p class="selected-verse-copy" id="selected-verse-copy">Tap any verse to highlight it or add a private note.</p>
+            <div class="highlight-section" id="highlight-section">
+              <span>Highlight</span>
+              <div class="highlight-palette" aria-label="Highlight color">
+                <button class="swatch yellow" data-highlight="yellow" aria-label="Yellow highlight"></button>
+                <button class="swatch sage" data-highlight="sage" aria-label="Green highlight"></button>
+                <button class="swatch rose" data-highlight="rose" aria-label="Pink highlight"></button>
+                <button class="swatch blue" data-highlight="blue" aria-label="Blue highlight"></button>
+                <button class="swatch clear" data-highlight="clear" aria-label="Remove highlight">×</button>
+              </div>
+            </div>
+            <label class="note-label" for="note-input">My note</label>
+            <textarea id="note-input" placeholder="What stands out to you?"></textarea>
+            <button class="button dark" id="save-note">Save note</button>
+            <div class="drawer-notes-head"><p class="eyebrow">All notes</p><span id="drawer-notes-count">0</span></div>
+            <div class="drawer-notes-list" id="drawer-notes-list"><p class="empty-copy">Your notes will appear here.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-study" data-view="study">
+        <div class="page-wrap narrow-wrap">
+          <header class="simple-header"><p class="eyebrow">Study space</p><h1>Notice. Question. Respond.</h1><p class="lede">Your reflections stay in this browser, private to you.</p></header>
+          <div class="study-grid study-grid-single">
+            <article class="reflection-card"><p class="eyebrow" id="reflection-date-label">Today’s prompt</p><h2 id="reflection-prompt">Where did you notice grace today?</h2><textarea id="reflection-input" placeholder="Write without editing yourself…"></textarea><div><span id="reflection-status">Private &amp; saved locally</span><button class="button dark" id="save-reflection">Save reflection</button></div></article>
+            <article class="reflection-history-card"><p class="eyebrow">Reflection history</p><h2>Past reflections</h2><div id="reflection-history" class="reflection-history"><p class="empty-copy">Saved reflections will appear here.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-pray" data-view="pray">
+        <div class="page-wrap narrow-wrap">
+          <header class="simple-header centered"><p class="eyebrow">A quiet moment</p><h1>Come as you are.</h1><p class="lede">Choose what your heart needs. There is no perfect way to pray.</p></header>
+          <div class="prayer-grid">
+            <button class="prayer-card" data-prayer="rest"><span>04 min</span><div class="orb sage-orb">☾</div><p>Evening</p><h2>Release &amp; Rest</h2><small>Let go of what you cannot carry.</small></button>
+            <button class="prayer-card" data-prayer="gratitude"><span>03 min</span><div class="orb gold-orb">☼</div><p>Anytime</p><h2>A Grateful Heart</h2><small>Notice the goodness already here.</small></button>
+            <button class="prayer-card" data-prayer="strength"><span>05 min</span><div class="orb clay-orb">✦</div><p>Morning</p><h2>Strength for Today</h2><small>Begin grounded in courage and hope.</small></button>
+            <button class="prayer-card" data-prayer="anxiety"><span>04 min</span><div class="orb blue-orb">~</div><p>Peace</p><h2>When Anxiety Feels Loud</h2><small>Ask God for steadiness and calm.</small></button>
+            <button class="prayer-card" data-prayer="family"><span>04 min</span><div class="orb rose-orb">♡</div><p>Family</p><h2>For Home &amp; Family</h2><small>Cover the people closest to you.</small></button>
+            <button class="prayer-card" data-prayer="work"><span>03 min</span><div class="orb sage-orb">✎</div><p>Work</p><h2>Work, School &amp; Calling</h2><small>Invite wisdom into what you do.</small></button>
+            <button class="prayer-card" data-prayer="healing"><span>05 min</span><div class="orb gold-orb">+</div><p>Healing</p><h2>Healing &amp; Hope</h2><small>Pray through pain, sickness, or grief.</small></button>
+            <button class="prayer-card" data-prayer="forgiveness"><span>04 min</span><div class="orb clay-orb">↺</div><p>Grace</p><h2>Forgiveness &amp; Mercy</h2><small>Receive grace and release bitterness.</small></button>
+            <button class="prayer-card" data-prayer="decisions"><span>03 min</span><div class="orb blue-orb">?</div><p>Guidance</p><h2>Big Decisions</h2><small>Seek clarity for the next faithful step.</small></button>
+          </div>
+          <article class="prayer-generator">
+            <div>
+              <p class="eyebrow">Generated prayer</p>
+              <h2>Build a prayer for what life looks like right now</h2>
+              <p class="lede">Pick a life area, add a few words if you want, and Faith Forward will shape a prayer you can read, save, or make your own.</p>
+            </div>
+            <form id="generated-prayer-form" class="generated-prayer-form">
+              <label>Life area<select id="generated-prayer-type"><option value="peace">Peace and anxiety</option><option value="struggles">Struggles in life</option><option value="government">Government</option><option value="family">Family and relationships</option><option value="work">Work, school, or purpose</option><option value="healing">Healing and grief</option><option value="guidance">Decisions and guidance</option><option value="gratitude">Gratitude and joy</option></select></label>
+              <label>What should the prayer mention?<textarea id="generated-prayer-detail" placeholder="Example: my exams this week, a hard conversation, my friend who is sick..."></textarea></label>
+              <button class="button dark" type="submit">Generate prayer <span>→</span></button>
+            </form>
+          </article>
+          <article class="generated-prayer-output" id="generated-prayer-output" hidden>
+            <div><p class="eyebrow">Your prayer</p><h2 id="generated-prayer-title">A prayer for today</h2></div>
+            <div id="generated-prayer-copy" class="generated-prayer-list"></div>
+            <div class="generated-prayer-actions"><button class="button ghost" id="copy-generated-prayer">Copy prayer</button><button class="button dark" id="save-generated-prayer">Add to prayer list</button></div>
+          </article>
+          <article class="prayer-intentions"><div><p class="eyebrow">Prayer list</p><h2>People &amp; places on your heart</h2></div><form id="prayer-form"><input id="prayer-input" required placeholder="Add a prayer intention"><button aria-label="Add">+</button></form><div id="prayer-list" class="intention-list"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-calendar" data-view="calendar">
+        <div class="page-wrap narrow-wrap">
+          <header class="simple-header">
+            <p class="eyebrow">Daily calendar</p>
+            <h1>Verse & devotional history.</h1>
+            <p class="lede">Look back through past verses of the day and devotionals of the day.</p>
+          </header>
+          <div class="calendar-toolbar">
+            <button class="button ghost" id="calendar-prev">← Previous month</button>
+            <h2 id="calendar-title">This month</h2>
+            <button class="button ghost" id="calendar-next">Next month →</button>
+          </div>
+          <div class="daily-calendar" id="daily-calendar"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-devotionals" data-view="devotionals">
+        <div class="page-wrap narrow-wrap">
+          <header class="simple-header"><p class="eyebrow">Devotionals</p><h1>Truth for the road.</h1><p class="lede">Short readings rooted in Scripture, made for ordinary days.</p></header>
+          <div class="filter-row" id="devotional-filters"><button class="active" data-devotional-filter="all">All</button><button data-devotional-filter="peace">Peace</button><button data-devotional-filter="purpose">Purpose</button><button data-devotional-filter="trust">Trust</button><button data-devotional-filter="relationships">Relationships</button></div>
+          <div class="devotional-grid" id="devotional-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="content-modal" aria-hidden="true"><div class="modal-backdrop" data-close-modal></div><article class="modal-card"><button class="modal-close" data-close-modal>×</button><div id="modal-content"></div></article></div>
+  <div class="toast" id="toast" role="status">Saved</div>
+  <script src="app.js"></script>
+</body>
+</html>

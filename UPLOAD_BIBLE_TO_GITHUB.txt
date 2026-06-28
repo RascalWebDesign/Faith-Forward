@@ -1,0 +1,18 @@
+Upload this Bible file to GitHub with the rest of your website:
+
+bible-kjv.js
+
+It must be in the same folder as:
+
+index.html
+app.js
+styles.css
+
+Your GitHub Pages folder should look like this:
+
+index.html
+app.js
+styles.css
+bible-kjv.js
+
+Then open the site using your GitHub Pages link, not the normal GitHub file viewer.
